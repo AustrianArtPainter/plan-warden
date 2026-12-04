@@ -1,0 +1,21 @@
+[package]
+name = "warden-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Plan schemas, workspace discovery, and transport types for Plan Warden."
+
+[dependencies]
+serde.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+socket2 = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+blake3 = "1"

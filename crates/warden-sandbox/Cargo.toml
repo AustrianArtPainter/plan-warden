@@ -1,0 +1,27 @@
+[package]
+name = "warden-sandbox"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Source snapshots and sandbox drivers for Plan Warden verification."
+
+[dependencies]
+anyhow.workspace = true
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reflink-copy = "0.1"
+tempfile.workspace = true
+warden-core.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+landlock = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = {version="0.61", features=["Win32_Storage_FileSystem"]}

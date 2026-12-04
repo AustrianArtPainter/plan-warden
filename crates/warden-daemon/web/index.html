@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Plan Warden · 工程控制台</title>
+  <link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h11M4 9h8M4 14h4m3 3 1-4 7-7 3 3-7 7z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 20V5a2 2 0 0 1 2-2h12v17H7a2 2 0 0 1 0-4h12M9 7h6M9 10h5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L3 10z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16" fill="currentColor"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="3" width="5" height="6" rx="1"/><rect x="17" y="15" width="5" height="6" rx="1"/><path d="M7 12h3q2 0 2-2V8q0-2 2-2h3m-7 6q2 0 2 2v2q0 2 2 2h3"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 7 5 5-5 5m8 0h7"/></symbol>
+</svg>
+<header class="topbar"><div class="brand"><svg class="brandmark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9"/><path d="m6 11 5 15 7-13 6 13 6-15"/></svg><strong>Plan Warden</strong><span class="divider"></span><span id="project">工作区</span></div>
+  <nav aria-label="全局操作"><button id="edit"><svg><use href="#i-plan"/></svg>编辑蓝图</button><button id="contracts"><svg><use href="#i-book"/></svg>契约账本</button><button id="tag"><svg><use href="#i-tag"/></svg>打版本 Tag</button><button id="refresh" title="刷新" aria-label="刷新"><svg><use href="#i-refresh"/></svg></button><button id="theme" title="切换亮暗主题" aria-label="切换亮暗主题"><svg><use href="#i-theme"/></svg></button></nav>
+</header>
+<main>
+  <div class="mast"><div><div class="eyebrow">PLAN WARDEN <span>/</span> CONTROL PLANE</div><h1>工程控制台</h1></div><span id="connection" aria-label="Warden status" role="status" class="pill"><i></i><span>连接中</span></span></div>
+  <div class="metrics">
+    <div><span>全局签收进度</span><strong id="progress">—</strong><progress id="meter" max="1" value="0"></progress></div>
+    <div><span>活跃租约</span><strong id="leaseCount">—</strong></div>
+    <div><span>待审批提案</span><strong id="pendingCount">—</strong></div>
+    <div><span>当前隔离级别</span><strong class="level" id="isolation">待取证</strong></div>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <div class="workspace">
+    <section class="panel canvas"><div class="panelhead"><h2><svg><use href="#i-graph"/></svg>依赖拓扑</h2><div class="zoom"><button id="smaller" aria-label="缩小画布">−</button><button id="fit" title="适应画布" aria-label="适应画布"><svg><use href="#i-fit"/></svg></button><button id="larger" aria-label="放大画布">+</button></div></div>
+      <div class="layername"><h3>目标依赖图</h3><span id="targetMeta"></span></div><div class="viewport" id="targetGraph"></div>
+      <div class="layername gates"><h3>门禁并行图</h3><span id="gateMeta"></span></div><div class="viewport" id="gateGraph"></div>
+      <div id="legend" class="legend"></div>
+    </section>
+    <aside class="panel inspector"><div class="panelhead"><h2>上下文详情</h2><span class="eyebrow" id="kind">TARGET</span></div><div id="detail"></div></aside>
+  </div>
+  <details class="panel console" open><summary><svg><use href="#i-terminal"/></svg>实时事件流 <span id="eventCount">0</span></summary>
+    <div class="consolebar"><label>事件类型 <select id="filter"><option value="">全部类型</option><option value="hook">Hook</option><option value="lease">租约</option><option value="gate">门禁</option><option value="cache">CAS 命中</option><option value="verify">验真</option><option value="publication">签收与回退</option><option value="proposal">契约审批</option><option value="advisory">L2 建议</option><option value="plan">蓝图</option></select></label><label><input id="follow" type="checkbox" checked> 自动滚动</label></div>
+    <div id="events" role="log" aria-live="off"></div>
+  </details>
+</main>
+<dialog id="modal"><div class="panelhead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modalBody"></div><output id="modalNote" aria-live="polite"></output></dialog>
+</body></html>

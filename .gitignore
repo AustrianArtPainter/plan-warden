@@ -1,0 +1,23 @@
+# Plan Warden local state and build outputs
+/.warden/
+/artifacts/
+target/
+worktrees/
+bases/
+runs/
+cas/
+
+# Local filesystem and editor files
+.DS_Store
+/=
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local environment and credentials
+.env
+.env.local
+.env.*.local
+/.aws/

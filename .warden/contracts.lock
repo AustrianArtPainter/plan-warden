@@ -1,0 +1,185 @@
+[
+  {
+    "id": "HUB-PROJECTS",
+    "source_target": "HUB-PROJECTS",
+    "protected_files": [
+      "crates/warden-cli/src/hub.rs",
+      "crates/warden-cli/src/main.rs",
+      "crates/warden-cli/web/hub.html",
+      "crates/warden-cli/web/hub.js",
+      "tests/phase6.rs",
+      "tests/hub-ui.test.mjs"
+    ],
+    "protected_symbols": [],
+    "regression_gates": [
+      {
+        "id": "hub-ui",
+        "cmd": "node --test tests/hub-ui.test.mjs",
+        "depends_on": [],
+        "inputs_from": [],
+        "outputs": [],
+        "network": false,
+        "deterministic": true,
+        "runtime": null
+      }
+    ],
+    "version": 1,
+    "active": true
+  },
+  {
+    "id": "N1",
+    "source_target": "N1",
+    "protected_files": [
+      "tests/fixtures/mario/world.mjs"
+    ],
+    "protected_symbols": [
+      "tests/fixtures/mario/world.mjs#traverse = function traverse ( seed , bonus )"
+    ],
+    "regression_gates": [
+      {
+        "id": "world-check",
+        "cmd": "node --check tests/fixtures/mario/world.mjs",
+        "depends_on": [],
+        "inputs_from": [],
+        "outputs": [],
+        "network": false,
+        "deterministic": true,
+        "runtime": null
+      }
+    ],
+    "version": 1,
+    "active": true
+  },
+  {
+    "id": "N2",
+    "source_target": "N2",
+    "protected_files": [
+      "warden-demo"
+    ],
+    "protected_symbols": [
+      "warden-demo/cdp.mjs#checkout = async function checkout ( )"
+    ],
+    "regression_gates": [
+      {
+        "id": "pack",
+        "cmd": "node --input-type=module -e '\n  import fs from \"node:fs\";\n  const world = fs.readFileSync(\"tests/fixtures/mario/world.mjs\", \"utf8\").replace(\"export function\", \"function\");\n  const audio = \"function amplitude(paused) { return paused ? 0 : 1; }\";\n  const html = \"<title>World 1-1</title><main>World 1-1</main><script>\" + world + audio + \"</script>\";\n  fs.mkdirSync(\"warden-demo\", {recursive: true});\n  fs.writeFileSync(\"warden-demo/World-1-1.html\", html);\n  fs.writeFileSync(\"warden-demo/bonus.json\", JSON.stringify({enabled: true}));\n  fs.copyFileSync(\"tests/fixtures/mario/route.mjs\", \"warden-demo/route.mjs\");\n  fs.copyFileSync(\"tests/fixtures/cdp.mjs\", \"warden-demo/cdp.mjs\");\n'\n",
+        "depends_on": [],
+        "inputs_from": [],
+        "outputs": [
+          "warden-demo/World-1-1.html",
+          "warden-demo/bonus.json",
+          "warden-demo/route.mjs",
+          "warden-demo/cdp.mjs"
+        ],
+        "network": false,
+        "deterministic": true,
+        "runtime": null
+      },
+      {
+        "id": "unit-all",
+        "cmd": "node --input-type=module -e '\n  import assert from \"node:assert/strict\";\n  import {traverse} from \"./tests/fixtures/mario/world.mjs\";\n  for (let seed = 0; seed < 32; seed++) {\n    const ground = traverse(seed, false), bonus = traverse(seed, true);\n    assert.equal(ground.jumps, bonus.jumps);\n    assert.equal(ground.coins, 0);\n    assert.ok(bonus.coins > 0);\n  }\n'\n",
+        "depends_on": [],
+        "inputs_from": [],
+        "outputs": [],
+        "network": false,
+        "deterministic": true,
+        "runtime": null
+      },
+      {
+        "id": "pcm-silence",
+        "cmd": "cd warden-demo && node route.mjs pcm",
+        "depends_on": [
+          "pack"
+        ],
+        "inputs_from": [
+          "pack"
+        ],
+        "outputs": [],
+        "network": false,
+        "deterministic": false,
+        "runtime": "chromium-pool",
+        "timeout_ms": 20000
+      },
+      {
+        "id": "route-ground",
+        "cmd": "cd warden-demo && node route.mjs ground",
+        "depends_on": [
+          "pack"
+        ],
+        "inputs_from": [
+          "pack"
+        ],
+        "outputs": [],
+        "network": false,
+        "deterministic": false,
+        "runtime": "chromium-pool",
+        "timeout_ms": 20000
+      },
+      {
+        "id": "route-bonus",
+        "cmd": "cd warden-demo && node route.mjs bonus",
+        "depends_on": [
+          "pack"
+        ],
+        "inputs_from": [
+          "pack"
+        ],
+        "outputs": [],
+        "network": false,
+        "deterministic": false,
+        "runtime": "chromium-pool",
+        "timeout_ms": 20000
+      }
+    ],
+    "version": 1,
+    "active": true
+  },
+  {
+    "id": "OPEN-SOURCE-LOCAL",
+    "source_target": "OPEN-SOURCE-LOCAL",
+    "protected_files": [
+      ".gitignore",
+      "README.md",
+      "LICENSE",
+      "Cargo.toml",
+      "crates/warden-analyzer/Cargo.toml",
+      "crates/warden-cli/Cargo.toml",
+      "crates/warden-core/Cargo.toml",
+      "crates/warden-daemon/Cargo.toml",
+      "crates/warden-runner/Cargo.toml",
+      "crates/warden-sandbox/Cargo.toml",
+      "crates/warden-store/Cargo.toml",
+      ".DS_Store",
+      "crates/.DS_Store",
+      "tests/.DS_Store",
+      "="
+    ],
+    "protected_symbols": [],
+    "regression_gates": [
+      {
+        "id": "release-files-and-metadata",
+        "cmd": "test -s README.md && test -s LICENSE && test -s Cargo.lock && grep -Fq 'MIT License' LICENSE && grep -Fq 'license = \"MIT\"' Cargo.toml && grep -Eq 'repository[[:space:]]*=[[:space:]]*\"https://github\\.com/[[:alnum:]-]+/plan-warden\"' Cargo.toml && grep -Fqx '.DS_Store' .gitignore",
+        "depends_on": [],
+        "inputs_from": [],
+        "outputs": [],
+        "network": false,
+        "deterministic": true,
+        "runtime": null,
+        "timeout_ms": 15000
+      },
+      {
+        "id": "release-runtime-exclusions",
+        "cmd": "test ! -e .DS_Store && test ! -e crates/.DS_Store && test ! -e tests/.DS_Store && test ! -e ./= && test ! -e .warden/warden.db && test ! -e .warden/warden.db-wal && test ! -e .warden/warden.db-shm && test ! -e .warden/plan.yaml && test ! -e .warden/worktrees && test ! -e .warden/bases && test ! -e .warden/runs && test ! -e .warden/cas && test ! -e worktrees && test ! -e bases && test ! -e runs && test ! -e cas && test ! -e target",
+        "depends_on": [],
+        "inputs_from": [],
+        "outputs": [],
+        "network": false,
+        "deterministic": true,
+        "runtime": null,
+        "timeout_ms": 15000
+      }
+    ],
+    "version": 1,
+    "active": true
+  }
+]

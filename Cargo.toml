@@ -1,0 +1,32 @@
+[workspace]
+members = ["crates/warden-core", "crates/warden-store", "crates/warden-daemon", "crates/warden-cli", "crates/warden-analyzer", "crates/warden-sandbox", "crates/warden-runner"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+authors = ["AustrianArtPainter"]
+license = "MIT"
+repository = "https://github.com/AustrianArtPainter/plan-warden"
+description = "A local engine for planning, sandboxed verification, and controlled publication of changes made by AI coding agents."
+
+[workspace.dependencies]
+warden-runner = { path = "crates/warden-runner" }
+blake3 = "1"
+warden-analyzer = { path = "crates/warden-analyzer" }
+warden-sandbox = { path = "crates/warden-sandbox" }
+anyhow = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["io-util", "net", "rt", "rt-multi-thread", "macros", "sync", "time"] }
+warden-core = { path = "crates/warden-core" }
+warden-store = { path = "crates/warden-store" }
+warden-daemon = { path = "crates/warden-daemon" }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

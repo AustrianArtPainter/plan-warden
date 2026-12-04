@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plan Warden · 项目</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/hub.js"></script>
+<body class="hub">
+  <nav id="projects" aria-label="切换项目"></nav>
+  <div id="empty">
+    <p id="project-status" role="status">正在读取项目…</p>
+    <span hidden><button id="wake">唤醒项目</button></span>
+    <span hidden><button id="remove">从 Hub 移除</button></span>
+  </div>
+  <p id="hub-feedback" role="alert" hidden></p>
+  <iframe hidden id="console" title="项目工程控制台"></iframe>
+</body>
+</html>
